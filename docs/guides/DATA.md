@@ -4,11 +4,17 @@
 
 ```ts
 type AuditDB = {
-  zones:   string[];   // index → zone name
-  circles: string[];   // index → circle name
+  zones: string[]; // index → zone name
+  circles: string[]; // index → circle name
   data: Record<
-    string,            // TIN (12 digits, string key)
-    [zoneIdx: number, circleIdx: number, submissionType: string, assessmentYear: string, source?: 0 | 1 | 2 | 3 | 4 | 5 | 6]
+    string, // TIN (12 digits, string key)
+    [
+      zoneIdx: number,
+      circleIdx: number,
+      submissionType: string,
+      assessmentYear: string,
+      source?: 0 | 1 | 2 | 3 | 4 | 5 | 6,
+    ]
   >;
 };
 ```
