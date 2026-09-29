@@ -14,7 +14,7 @@ type AuditDB = {
 ```
 
 - `source`: `0` = list 1 (49-zone master, 72,196 entries), `1` = list 2 (8-zone supplementary, 15,489), `2` = both, `3` = V3 (5,014 additional entries); `4`–`6` encode overlaps with V3.
-- **Total**: 92,699 records. The press release headline figure of **72,341** comes from the original NBR announcement and predates the other published lists. The headline number `72,341` should only appear in references to the press release itself (e.g. its alt text). The user-facing dataset size is `92,699`, sourced from `totalRecords` in [`src/routes/index.tsx`](../../src/routes/index.tsx).
+- **Total**: 92,699 records. The older guide said `87,685` before V3 was merged; do not reuse that as the current total. The press release headline figure of **72,341** comes from the original NBR announcement and predates the other published lists. The headline number `72,341` should only appear in references to the press release itself (e.g. its alt text). The user-facing dataset size is `92,699`, sourced from `totalRecords` in [`src/routes/index.tsx`](../../src/routes/index.tsx).
 
 If the dataset changes, update both:
 
@@ -28,6 +28,7 @@ If the dataset changes, update both:
 - Submit is disabled until length === 12.
 - TINs are **masked** for display (`maskTin()`): first 2 + bullets + last 2. Keep this when rendering TINs anywhere user-visible.
 - **Never log, send, or persist a TIN in the instant checker.** Even analytics events only record `tin_length`, never the digits themselves (`src/lib/analytics.ts`). The separate opt-in alerts feature stores TINs with explicit consent; do not conflate its privacy model with the instant checker.
+- These rules make the privacy claims on `/how-it-works` honest.
 
 ## Known caveats
 

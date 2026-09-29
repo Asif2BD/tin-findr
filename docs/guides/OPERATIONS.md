@@ -6,6 +6,7 @@
 - [`vite.config.ts`](../../vite.config.ts) intentionally re-exports `defineConfig()` from `@lovable.dev/vite-tanstack-config`. That preset already wires up `tanstackStart`, `viteReact`, `tailwindcss`, `tsConfigPaths`, `cloudflare`, `componentTagger` (dev), `VITE_*` env injection, `@` path alias, React/TanStack dedupe, error logger plugins, and sandbox detection.
 - **Do not** add any of those plugins manually — duplicates will break the build. If extra Vite config is needed, pass it via `defineConfig({ vite: { ... } })`.
 - [`wrangler.jsonc`](../../wrangler.jsonc) points `main` at `@tanstack/react-start/server-entry` with `nodejs_compat`. The Lovable preset handles bundling.
+- Routing is file-based via `@tanstack/router-plugin`; adding a route means adding a file under `src/routes/` and letting `src/routeTree.gen.ts` regenerate.
 
 ## Local setup and checks
 
@@ -20,6 +21,6 @@ From the root: `bun install` (or `npm install`), `bun run dev`, `bun run lint`, 
 
 ## Configuration, secrets, external services
 
-- Umami counter names: `UMAMI_HOST`, `UMAMI_WEBSITE_ID`, `UMAMI_USERNAME`, `UMAMI_PASSWORD` (see [analytics](ANALYTICS.md)). If absent, counters are hidden; the checker still works. Keep secret values out of documentation.
+- Umami counter names: `UMAMI_HOST`, `UMAMI_WEBSITE_ID`, `UMAMI_USERNAME`, `UMAMI_PASSWORD` (see [analytics](ANALYTICS.md)). For standalone local Worker development use ignored `.dev.vars`; in production use Worker secrets. If absent, counters are hidden; the checker still works. Keep secret values out of documentation.
 - Lovable Cloud authentication and the opt-in watched-TIN store support alerts; these do not change the instant checker's client-only privacy promise. Current alert server functions are in [`src/lib/alerts.functions.ts`](../../src/lib/alerts.functions.ts). Email delivery is not documented as live here.
 - Public sources are NBR's published lists. The live site is unofficial; users must verify audit status with NBR.

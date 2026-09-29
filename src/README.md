@@ -11,3 +11,5 @@
 | [components/ui/](components/ui/) | shadcn primitives; avoid hand-editing lightly | [styles.css](styles.css) |
 | [router.tsx](router.tsx), [start.ts](start.ts) | Router and server-function middleware | [Operations map](../docs/map/OPERATIONS.md) |
 | [routeTree.gen.ts](routeTree.gen.ts) | Generated routing output; never hand-edit | [Routes map](routes/README.md) |
+
+SSR safety: client-only globals such as `window.umami` must be guarded with `typeof window !== "undefined"`. The old source map referred to `src/server/umami.functions.ts`; the current module is [`src/lib/umami.functions.ts`](lib/umami.functions.ts).
