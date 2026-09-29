@@ -33,3 +33,9 @@ If the dataset changes, update both:
 
 - `audit.json` is roughly 4 MB. The site warm-loads it after first paint (`loadDB()` in `index.tsx`). Don't move this to a per-lookup fetch.
 - `routeTree.gen.ts` regenerates on dev/build. If you add or rename a route file, let the dev server regenerate it; never edit it by hand.
+
+## Styling reference
+
+- Tailwind v4 with `tw-animate-css`. Theme tokens (e.g. `--gradient-hero`, `--shadow-elegant`, `--success`, `--warning`, `--accent`) are defined in [`src/styles.css`](../../src/styles.css) and used through `bg-[image:var(--gradient-hero)]` etc. Add new tokens there rather than hardcoding colors.
+- shadcn/ui config: [`components.json`](../../components.json) — style `new-york`, base `slate`, alias `@/components/ui`.
+- Use `cn()` from [`src/lib/utils.ts`](../../src/lib/utils.ts) to compose class strings.

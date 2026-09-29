@@ -9,11 +9,11 @@
 
 ## Local setup and checks
 
-From the root: `bun install`, `bun run dev`, `bun run lint`, `bun run format`. TypeScript is strict. Run lint and format before committing. Preview checks should include the instant checker and its privacy model; do not make a TIN-bearing network request in that flow.
+From the root: `bun install` (or `npm install`), `bun run dev`, `bun run lint`, `bun run format`. TypeScript is strict. Run lint and format before committing. Preview checks should include the instant checker and its privacy model; do not make a TIN-bearing network request in that flow. For an independent build use `bun run build` and `bun run preview` when appropriate; the Lovable harness also checks builds automatically.
 
 ## CI, preview, production, release and rollback
 
-- Trunk is `main`. On assigned Claude Code web branches, develop and push only to the assigned branch; do not push to `main` from automation. Do not open PRs unless asked.
+- Trunk is `main`. On assigned Claude Code web branches (e.g. `claude/add-documentation-*`), develop and push only to the assigned branch; do not push to `main` from automation. Do not open PRs unless asked.
 - This project uses Lovable's Cloudflare Worker build/publish path, not a second hand-maintained Vite plugin stack. Confirm the current preview build and relevant checks before publishing. The production site is https://check-tin.asif.dev; verify its pages after publish.
 - For rollback, use Lovable's deployment history or restore the previous known-good revision through the normal publishing flow. There is no repo-defined CI workflow or rollback script in this checkout.
 - Shipping surface: app routes and assets are built by the Lovable preset; `public/data/audit.json`, `public/llms*.txt`, `public/index.md`, and `public/.well-known/` are public files. Keep agent routers out of `public/`. `src/routeTree.gen.ts` is generated output; do not hand-edit.
