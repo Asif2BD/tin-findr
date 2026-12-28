@@ -470,6 +470,15 @@ function Index() {
               </a>
               {" "}{t("footer.hostedIn")}
             </span>
+            <span className="opacity-40">·</span>
+            <a
+              href="https://vibecodeddirectory.com/listing/tin-audit-lookup"
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="hover:text-primary transition-colors"
+            >
+              {t("footer.listed")}
+            </a>
           </div>
         </div>
       </footer>

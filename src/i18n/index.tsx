@@ -117,6 +117,7 @@ const en: Dict = {
   "footer.unofficial": "Unofficial tool · Data sourced from NBR",
   "footer.hostedBy": "Hosted By",
   "footer.hostedIn": "in Bangladesh",
+  "footer.listed": "Listed in the Vibe Coded Directory",
   "footer.openSource": "Open source on GitHub",
 
   // how-it-works page
@@ -307,6 +308,7 @@ const bn: Dict = {
   "footer.unofficial": "অনানুষ্ঠানিক টুল · ডেটা NBR থেকে সংগৃহীত",
   "footer.hostedBy": "হোস্ট করেছে",
   "footer.hostedIn": "বাংলাদেশে",
+  "footer.listed": "Vibe Coded Directory-তে তালিকাভুক্ত",
   "footer.openSource": "GitHub-এ ওপেন সোর্স",
 
   // how-it-works page
